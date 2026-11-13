@@ -50,12 +50,3 @@ through `src/core`, and page-wide highlight rescans stay in
 - `TimerManager.ts` — a tiny named-timer helper (set/clear/clear-all) used to
   debounce hover show/hide without scattering raw `setTimeout`/`clearTimeout`
   calls through a component.
-- `WordHighlighter.tsx` / `WordHighlighter.types.ts` — a class-component
-  highlighted-word implementation, re-exported from `index.ts` but not
-  imported by anything on the actual render path (that path is
-  `HighlightedText` → `TransLine` → `T2`, whose own internal function is also
-  named `WordHighlighter`). Looks like a leftover from an earlier
-  class-to-hooks migration; worth deleting rather than extending.
-- `index.ts` — the directory's public barrel (`T2`, `TimerManager`,
-  `WordHighlighter`, and the `WordHighlighter.types` types); currently the
-  only consumer of the dead `WordHighlighter.tsx` export above.

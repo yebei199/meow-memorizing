@@ -41,12 +41,6 @@
     "reason": "修漏洞时随 bun update 升到最新",
     "date": "2026-11-13"
   },
-  "node:autoprefixer": {
-    "version": "10.6.2",
-    "verdict": "upgrade",
-    "reason": "修漏洞",
-    "date": "2026-11-13"
-  },
   "node:axios": {
     "version": "1.21.1",
     "verdict": "upgrade",

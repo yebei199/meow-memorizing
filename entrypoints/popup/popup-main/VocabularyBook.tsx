@@ -128,6 +128,59 @@ const getCellStyle = (themeConfig: ThemeConfig) => ({
   padding: '8px',
 });
 
+const parseBound = (value: string) =>
+  value ? parseInt(value, 10) : undefined;
+
+/** 筛选下拉里的一组「最小值 - 最大值」输入框 */
+function RangeFilter({
+  label,
+  min,
+  max,
+  onMinChange,
+  onMaxChange,
+}: {
+  label: string;
+  min?: number;
+  max?: number;
+  onMinChange: (value?: number) => void;
+  onMaxChange: (value?: number) => void;
+}) {
+  return (
+    <div style={{ padding: '8px 0' }}>
+      <div>{label}</div>
+      <div
+        style={{
+          display: 'flex',
+          gap: '8px',
+          marginTop: '4px',
+        }}
+      >
+        <Input
+          type='number'
+          placeholder='最小值'
+          value={min ?? ''}
+          onChange={(e) =>
+            onMinChange(parseBound(e.target.value))
+          }
+          style={{ width: '80px' }}
+          onClick={(e) => e.stopPropagation()} // 防止点击输入框时关闭下拉菜单
+        />
+        <span>-</span>
+        <Input
+          type='number'
+          placeholder='最大值'
+          value={max ?? ''}
+          onChange={(e) =>
+            onMaxChange(parseBound(e.target.value))
+          }
+          style={{ width: '80px' }}
+          onClick={(e) => e.stopPropagation()} // 防止点击输入框时关闭下拉菜单
+        />
+      </div>
+    </div>
+  );
+}
+
 export const VocabularyBook = () => {
   // 移除 console.log 降低复杂度
   const defaultWords: IAllWordsStorage = {};
@@ -219,86 +272,20 @@ export const VocabularyBook = () => {
       key: 'filters',
       label: (
         <div>
-          <div style={{ padding: '8px 0' }}>
-            <div>查询次数筛选:</div>
-            <div
-              style={{
-                display: 'flex',
-                gap: '8px',
-                marginTop: '4px',
-              }}
-            >
-              <Input
-                type='number'
-                placeholder='最小值'
-                value={minQueryTimes ?? ''}
-                onChange={(e) =>
-                  setMinQueryTimes(
-                    e.target.value
-                      ? parseInt(e.target.value, 10)
-                      : undefined,
-                  )
-                }
-                style={{ width: '80px' }}
-                onClick={(e) => e.stopPropagation()} // 防止点击输入框时关闭下拉菜单
-              />
-              <span>-</span>
-              <Input
-                type='number'
-                placeholder='最大值'
-                value={maxQueryTimes ?? ''}
-                onChange={(e) =>
-                  setMaxQueryTimes(
-                    e.target.value
-                      ? parseInt(e.target.value, 10)
-                      : undefined,
-                  )
-                }
-                style={{ width: '80px' }}
-                onClick={(e) => e.stopPropagation()} // 防止点击输入框时关闭下拉菜单
-              />
-            </div>
-          </div>
-          <div style={{ padding: '8px 0' }}>
-            <div>删除次数筛选:</div>
-            <div
-              style={{
-                display: 'flex',
-                gap: '8px',
-                marginTop: '4px',
-              }}
-            >
-              <Input
-                type='number'
-                placeholder='最小值'
-                value={minDeleteTimes ?? ''}
-                onChange={(e) =>
-                  setMinDeleteTimes(
-                    e.target.value
-                      ? parseInt(e.target.value, 10)
-                      : undefined,
-                  )
-                }
-                style={{ width: '80px' }}
-                onClick={(e) => e.stopPropagation()} // 防止点击输入框时关闭下拉菜单
-              />
-              <span>-</span>
-              <Input
-                type='number'
-                placeholder='最大值'
-                value={maxDeleteTimes ?? ''}
-                onChange={(e) =>
-                  setMaxDeleteTimes(
-                    e.target.value
-                      ? parseInt(e.target.value, 10)
-                      : undefined,
-                  )
-                }
-                style={{ width: '80px' }}
-                onClick={(e) => e.stopPropagation()} // 防止点击输入框时关闭下拉菜单
-              />
-            </div>
-          </div>
+          <RangeFilter
+            label='查询次数筛选:'
+            min={minQueryTimes}
+            max={maxQueryTimes}
+            onMinChange={setMinQueryTimes}
+            onMaxChange={setMaxQueryTimes}
+          />
+          <RangeFilter
+            label='删除次数筛选:'
+            min={minDeleteTimes}
+            max={maxDeleteTimes}
+            onMinChange={setMinDeleteTimes}
+            onMaxChange={setMaxDeleteTimes}
+          />
           <div style={{ padding: '8px 0' }}>
             <Button
               type='primary'
@@ -695,7 +682,7 @@ function Sheet({
   );
 }
 
-export interface IShowWord {
+interface IShowWord {
   key: string;
   word: string;
   queryTimes: number;

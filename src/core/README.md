@@ -37,8 +37,7 @@ and selection handling live in `src/content-scripts`.
   (auto-detected no-translation state with a 3-day retry cooldown), and
   `decideSelectionAction` (what a mouse selection should do — show the
   translation card, show the stopword retranslate dot, or stay silent for a
-  cooling-down untranslatable word). Also holds `filterWord` (selection
-  validity check) and `delay`.
+  cooling-down untranslatable word). Also holds `delay`.
 - `messaging.ts` — the typed `@webext-core/messaging` protocol
   (`trans`/`matcherFindMatches`/`matcherReloadWords`) between content scripts
   and the background worker, needed because the WASM matcher can only run in the

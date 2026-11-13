@@ -2,29 +2,6 @@ import { addWordLocal, queryWord } from './storageManager';
 import type { IWordStorage } from './types';
 
 /**
- * 过滤单词是否有效
- * @returns 如果单词有效返回 false，否则返回 true
- */
-export async function filterWord(
-  word: string,
-): Promise<boolean> {
-  const cleanWord = word.trim().toLowerCase();
-
-  // 检查单词长度是否大于2
-  if (cleanWord.length <= 2) return true;
-
-  // 使用正则表达式检查单词是否符合要求
-  const regex = /^\s*(\b[a-zA-Z-]+\b)\s*$/;
-  if (!regex.test(cleanWord)) return true;
-
-  const queryResult = await queryWord(cleanWord);
-  // 如果单词已存在且未被删除，返回 true
-  return (
-    queryResult !== undefined && !queryResult.isDeleted
-  );
-}
-
-/**
  * 添加用户查询的单词到本地存储并更新查询次数。
  * 已记住（isDeleted）在重选时照常复位，这是刻意保留的既有行为；
  * 停用词（isIgnored）和查无翻译（isUntranslatable）不受影响，

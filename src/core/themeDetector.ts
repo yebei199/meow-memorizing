@@ -4,7 +4,7 @@ import { isWebsiteDarkMode } from './storageManager';
  * 检测网页是否处于暗黑模式
  * @returns boolean - true表示暗黑模式，false表示白天模式
  */
-export function isDarkMode(): boolean {
+function isDarkMode(): boolean {
   // 检查系统级别的暗黑模式设置
   if (typeof window !== 'undefined' && window.matchMedia) {
     const darkModeMediaQuery = window.matchMedia(
