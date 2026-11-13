@@ -10,7 +10,7 @@ import {
   it,
   vi,
 } from 'vitest';
-import { fakeBrowser } from 'wxt/testing';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
 import {
   addWordLocal,
   getWordsList,

@@ -102,50 +102,42 @@ export function initThemeObserver(): void {
   updateWebsiteDarkMode().catch(console.error);
 }
 
+type Rgb = [number, number, number];
+
+/**
+ * 解析 CSS 颜色为 RGB 通道
+ * @param color - rgb()/rgba()/#rgb/#rrggbb 格式的颜色值
+ * @returns [r, g, b]，无法识别时为 null
+ */
+function parseRgb(color: string): Rgb | null {
+  const rgb = color.match(
+    /^rgba?\((\d+),\s*(\d+),\s*(\d+)/,
+  );
+  // 正则恰有 3 个捕获组，匹配成功即 3 个通道
+  if (rgb) return rgb.slice(1, 4).map(Number) as Rgb;
+
+  const hex = color.match(
+    /^#([0-9a-f]{3}|[0-9a-f]{6})$/i,
+  )?.[1];
+  if (!hex) return null;
+  const pairs =
+    hex.length === 3
+      ? [...hex].map((c) => c + c)
+      : (hex.match(/../g) ?? []);
+  return pairs.map((p) => parseInt(p, 16)) as Rgb;
+}
+
 /**
  * 判断颜色是否为暗色
  * @param color - CSS颜色值
  * @returns boolean - true表示暗色，false表示亮色
  */
 function isColorDark(color: string): boolean {
-  if (!color) return false;
-
-  // 处理rgb格式
-  if (color.startsWith('rgb')) {
-    const match = color.match(
-      /rgba?\((\d+),\s*(\d+),\s*(\d+)/,
-    );
-    if (match) {
-      const r = parseInt(match[1], 10);
-      const g = parseInt(match[2], 10);
-      const b = parseInt(match[3], 10);
-      // 使用亮度公式计算亮度: (0.299*R + 0.587*G + 0.114*B)
-      const brightness =
-        (r * 0.299 + g * 0.587 + b * 0.114) / 255;
-      return brightness < 0.5;
-    }
-  }
-
-  // 处理十六进制格式
-  if (color.startsWith('#')) {
-    const hex = color.replace('#', '');
-    if (hex.length === 3) {
-      const r = parseInt(hex[0] + hex[0], 16);
-      const g = parseInt(hex[1] + hex[1], 16);
-      const b = parseInt(hex[2] + hex[2], 16);
-      const brightness =
-        (r * 0.299 + g * 0.587 + b * 0.114) / 255;
-      return brightness < 0.5;
-    } else if (hex.length === 6) {
-      const r = parseInt(hex.substring(0, 2), 16);
-      const g = parseInt(hex.substring(2, 4), 16);
-      const b = parseInt(hex.substring(4, 6), 16);
-      const brightness =
-        (r * 0.299 + g * 0.587 + b * 0.114) / 255;
-      return brightness < 0.5;
-    }
-  }
-
-  // 默认返回false
-  return false;
+  const rgb = parseRgb(color);
+  if (!rgb) return false;
+  const [r, g, b] = rgb;
+  // 使用亮度公式计算亮度: (0.299*R + 0.587*G + 0.114*B)
+  const brightness =
+    (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+  return brightness < 0.5;
 }

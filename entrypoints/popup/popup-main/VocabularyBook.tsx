@@ -61,8 +61,10 @@ const getThemeConfig = (isDarkMode: boolean) => ({
     : '#d0d0d0',
 });
 
+type ThemeConfig = ReturnType<typeof getThemeConfig>;
+
 // 提取样式计算函数，降低组件内部复杂度
-const getContainerStyle = (themeConfig: any) => ({
+const getContainerStyle = (themeConfig: ThemeConfig) => ({
   width: '100%',
   height: '100%',
   padding: '16px',
@@ -74,7 +76,7 @@ const getContainerStyle = (themeConfig: any) => ({
 });
 
 // 顶部栏样式
-const getHeaderStyle = (themeConfig: any) => ({
+const getHeaderStyle = (themeConfig: ThemeConfig) => ({
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
@@ -84,7 +86,7 @@ const getHeaderStyle = (themeConfig: any) => ({
 });
 
 // 搜索框样式
-const getSearchStyle = (themeConfig: any) => ({
+const getSearchStyle = (themeConfig: ThemeConfig) => ({
   width: '100%',
   border: themeConfig.inputBorder,
   background: themeConfig.inputBackground,
@@ -95,7 +97,7 @@ const getSearchStyle = (themeConfig: any) => ({
 });
 
 // 选项按钮样式
-const getOptionsBtnStyle = (themeConfig: any) => ({
+const getOptionsBtnStyle = (themeConfig: ThemeConfig) => ({
   background: themeConfig.buttonBackground,
   color: themeConfig.buttonTextColor,
   border: themeConfig.inputBorder,
@@ -105,22 +107,21 @@ const getOptionsBtnStyle = (themeConfig: any) => ({
 });
 
 // 添加新的样式函数
-const getTableHeaderStyle = (themeConfig: any) => ({
+const getTableHeaderStyle = (themeConfig: ThemeConfig) => ({
   background: themeConfig.headerBackground,
   color: themeConfig.textColor,
 });
 
-const getTableStyle = (themeConfig: any) => ({
+const getTableStyle = (themeConfig: ThemeConfig) => ({
   width: '100%',
   backgroundColor: themeConfig.backgroundColor,
   color: themeConfig.textColor,
   border: `1px solid ${themeConfig.borderColor}`,
-  boxShadow: themeConfig.boxShadow,
   borderRadius: '8px',
   overflow: 'hidden',
 });
 
-const getCellStyle = (themeConfig: any) => ({
+const getCellStyle = (themeConfig: ThemeConfig) => ({
   color: themeConfig.textColor,
   backgroundColor: themeConfig.backgroundColor,
   border: `1px solid ${themeConfig.borderColor}`,
@@ -464,7 +465,6 @@ export const VocabularyBook = () => {
                   mode={key}
                   wordsList={words}
                   searchText={searchText}
-                  isDarkMode={isDarkMode}
                   themeConfig={themeConfig}
                   minQueryTimes={minQueryTimes}
                   maxQueryTimes={maxQueryTimes}
@@ -506,15 +506,14 @@ export const processWordsList = (
   maxDeleteTimes?: number,
   mode: WordListMode = 'active',
 ) => {
-  return Object.keys(wordsList)
-    .filter((key) => {
-      const word = wordsList[key].word.toLowerCase();
+  return Object.entries(wordsList)
+    .filter(([, entry]) => {
+      const word = entry.word.toLowerCase();
       const searchMatch = word.includes(
         searchText.toLowerCase(),
       );
 
-      const queryTimes = wordsList[key].queryTimes;
-      const deleteTimes = wordsList[key].deleteTimes;
+      const { queryTimes, deleteTimes } = entry;
 
       const queryTimesMatch =
         (minQueryTimes === undefined ||
@@ -532,14 +531,14 @@ export const processWordsList = (
         searchMatch &&
         queryTimesMatch &&
         deleteTimesMatch &&
-        matchesMode(wordsList[key], mode)
+        matchesMode(entry, mode)
       );
     })
-    .map((i) => ({
-      key: i,
-      word: wordsList[i].word,
-      queryTimes: wordsList[i].queryTimes,
-      deleteTimes: wordsList[i].deleteTimes,
+    .map(([key, entry]) => ({
+      key,
+      word: entry.word,
+      queryTimes: entry.queryTimes,
+      deleteTimes: entry.deleteTimes,
     }));
 };
 
@@ -547,7 +546,6 @@ function Sheet({
   mode,
   wordsList,
   searchText,
-  isDarkMode,
   themeConfig,
   minQueryTimes,
   maxQueryTimes,
@@ -558,8 +556,7 @@ function Sheet({
   mode: WordListMode;
   wordsList: IAllWordsStorage;
   searchText: string;
-  isDarkMode: boolean;
-  themeConfig: any;
+  themeConfig: ThemeConfig;
   minQueryTimes?: number;
   maxQueryTimes?: number;
   minDeleteTimes?: number;

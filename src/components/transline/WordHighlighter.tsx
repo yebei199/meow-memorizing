@@ -62,11 +62,11 @@ export default class WordHighlighter extends React.Component<
     );
   };
 
-  componentWillUnmount(): void {
+  override componentWillUnmount(): void {
     this.timerManager.clearAllTimers();
   }
 
-  render() {
+  override render() {
     const { originalWord, lowerCaseWord } = this.props;
     const { isHovered } = this.state;
 

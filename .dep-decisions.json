@@ -1,0 +1,104 @@
+{
+  "node:@biomejs/biome": {
+    "version": "2.6.7",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:@playwright/test": {
+    "version": "1.65.0",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:@tailwindcss/postcss": {
+    "version": "4.3.5",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:@types/react": {
+    "version": "19.3.0",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:@types/react-dom": {
+    "version": "19.3.0",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:@wxt-dev/auto-icons": {
+    "version": "1.1.2",
+    "verdict": "upgrade",
+    "reason": "修漏洞",
+    "date": "2026-11-13"
+  },
+  "node:antd": {
+    "version": "6.7.0",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:autoprefixer": {
+    "version": "10.6.2",
+    "verdict": "upgrade",
+    "reason": "修漏洞",
+    "date": "2026-11-13"
+  },
+  "node:axios": {
+    "version": "1.21.1",
+    "verdict": "upgrade",
+    "reason": "修漏洞",
+    "date": "2026-11-13"
+  },
+  "node:fs-extra": {
+    "version": "11.4.1",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:lint-staged": {
+    "version": "17.6.0",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:oxlint": {
+    "version": "1.93.0",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:postcss": {
+    "version": "8.5.32",
+    "verdict": "upgrade",
+    "reason": "修漏洞",
+    "date": "2026-11-13"
+  },
+  "node:react": {
+    "version": "19.3.1",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:react-dom": {
+    "version": "19.3.1",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:tailwindcss": {
+    "version": "4.3.5",
+    "verdict": "upgrade",
+    "reason": "修漏洞时随 bun update 升到最新",
+    "date": "2026-11-13"
+  },
+  "node:wxt": {
+    "version": "0.21.5",
+    "verdict": "upgrade",
+    "reason": "修漏洞",
+    "date": "2026-11-13"
+  }
+}

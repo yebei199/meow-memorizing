@@ -2,7 +2,7 @@
 // 动的是用户真实词库,只做这一次,所以「不丢词、不覆盖、不复活」三条
 // 都必须被钉死。
 import { beforeEach, describe, expect, it } from 'vitest';
-import { fakeBrowser } from 'wxt/testing';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
 import {
   addWordLocal,
   getWordsList,

@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import { WxtVitest } from 'wxt/testing';
+import { WxtVitest } from 'wxt/testing/vitest-plugin';
 
 export default defineConfig({
   // WxtVitest 提供 wxt.config.ts 里声明的 @/ 路径别名解析、全局变量（如 storage/browser）

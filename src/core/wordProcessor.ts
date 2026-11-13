@@ -1,4 +1,3 @@
-import LiePromise from 'lie';
 import { addWordLocal, queryWord } from './storageManager';
 import type { IWordStorage } from './types';
 
@@ -200,7 +199,5 @@ export function decideSelectionAction(
  * 延迟执行函数
  */
 export async function delay(ms: number): Promise<void> {
-  await new LiePromise((resolve) =>
-    setTimeout(resolve, ms),
-  );
+  await new Promise((resolve) => setTimeout(resolve, ms));
 }
