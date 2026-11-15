@@ -10,7 +10,8 @@ no access to the host page's DOM (unlike `src/content-scripts`).
 - `main.tsx` — React root bootstrap: sizes `#root` to fill the popup window
   and renders `App`.
 - `App.tsx` / `App.css` — the popup's top-level wrapper, currently just a
-  container around `VocabularyBook`.
+  container around `VocabularyBook` plus the legal-notice footer (AGPL-3.0
+  attribution, required by LICENSE section 7(b)).
 - `style.css` — global popup styles (root sizing, scrollbars) shared across
   the whole popup, as opposed to `VocabularyBook`'s inline/theme-driven
   styles.

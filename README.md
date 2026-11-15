@@ -147,8 +147,9 @@ bun run test:e2e
 
 ## License
 
-Code: (c) 2024 - Present - yebei199
+[AGPL-3.0-only](LICENSE)，附加 AGPL 第 7 条的署名条款：
 
-**License**: GPL-3.0-only
+- 所有衍生作品（修改与否）必须保留署名 `Based on Meow Memorizing by yebei199 - https://github.com/yebei199/meow-memorizing`；有界面的，须在其「关于/法律声明」处显示。
+- 修改版须标明已修改，且不得冒称原版 Meow Memorizing。
 
-**License Text**: [View License Text](LICENSE)
+完整条款见 [LICENSE](LICENSE)（AGPL 原文）和 [NOTICE](NOTICE)（附加条款）。

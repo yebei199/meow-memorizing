@@ -6,6 +6,7 @@ members = ["crates/*"]
 edition = "2024"
 version = "1.0.0"
 publish = false
+license = "AGPL-3.0-only"
 rust-version = "1.96.0"
 
 [profile.dev]
