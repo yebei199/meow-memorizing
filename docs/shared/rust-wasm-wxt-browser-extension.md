@@ -325,19 +325,19 @@ async function ensureWords(wordsList: WordsList): Promise<void> {
 ```
 bun run wasm
   └─ bash scripts/build-wasm.sh
-       ├─ 版本校验：wasm-bindgen CLI 必须与 Cargo.toml 中 =0.2.122 精确匹配
+       ├─ 版本校验：wasm-bindgen CLI 必须与 Cargo.toml 中 =0.2.130 精确匹配
        ├─ cargo build -p wasm-matcher --release --target wasm32-unknown-unknown
        └─ wasm-bindgen --target web --out-dir src/wasm/generated
   └─ bun run scripts/inline-wasm.ts
        └─ 把 matcher_bg.wasm base64 编码 → src/wasm/generated/matcher-inline.ts
 ```
 
-`wasm-bindgen` 版本钉在 `=0.2.122`（等号精确匹配）是必须的：CLI 和 crate 版本必须完全一致，否则生成的胶水代码与运行时不匹配会在 `initSync` 时爆。
+`wasm-bindgen` 版本钉在 `=0.2.130`（等号精确匹配）是必须的：CLI 和 crate 版本必须完全一致，否则生成的胶水代码与运行时不匹配会在 `initSync` 时爆。
 
 ```toml
 # Cargo.toml
 [workspace.dependencies]
-wasm-bindgen = "=0.2.122"   # 精确钉版，与 CLI 一致
+wasm-bindgen = "=0.2.130"   # 精确钉版，与 CLI 一致
 ```
 
 发布配置开了所有优化选项，控制 WASM 体积：

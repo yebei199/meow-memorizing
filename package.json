@@ -30,18 +30,18 @@
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.4",
-    "@webext-core/messaging": "^3.0.3",
-    "@webext-core/storage": "^1.2.1",
+    "@webext-core/messaging": "^4.0.1",
+    "@webext-core/storage": "^2.0.0",
     "antd": "^6.7.0",
     "axios": "^1.21.1",
-    "postcss": "^8.5.32",
+    "postcss": "^8.5.33",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/fs-extra": "^11.0.4",
     "@types/react": "^19.3.0",
@@ -52,9 +52,9 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "oxlint": "^1.93.0",
-    "oxlint-tsgolint": "^0.23.0",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.12",
+    "oxlint-tsgolint": "^7.0.2007",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
     "wxt": "^0.21.5"
   },
   "lint-staged": {

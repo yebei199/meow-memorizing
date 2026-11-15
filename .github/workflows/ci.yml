@@ -27,48 +27,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-          components: rustfmt,clippy
-
-      - name: Cache Rust
-        uses: Swatinem/rust-cache@v2
-
-      - name: Install system linker tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y mold
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Install wasm-bindgen CLI
-        run: cargo install wasm-bindgen-cli --version 0.2.122 --locked
-
-      - name: Install Chromium
-        run: bunx playwright install --with-deps chromium
-
-      - name: Check formatting and lint
-        run: bunx biome ci biome.jsonc package.json playwright.config.ts scripts/update-readme-gif.ts tests/e2e/bundleHarness.ts
-
-      - name: Build WASM bindings
-        run: bun run wasm
-
-      - name: Type-check
-        run: bun run compile
-
-      - name: Lint Rust
-        run: bun run lint:rust
-
-      - name: Test Rust
-        run: cargo test -p wasm-matcher
+      - name: Prepare toolchain
+        uses: ./.github/actions/prepare
 
       - name: Build test extension bundle
         run: bun run build:test

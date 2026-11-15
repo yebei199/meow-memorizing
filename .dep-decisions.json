@@ -6,10 +6,10 @@
     "date": "2026-11-13"
   },
   "node:@playwright/test": {
-    "version": "1.65.0",
+    "version": "1.65.1",
     "verdict": "upgrade",
-    "reason": "修漏洞时随 bun update 升到最新",
-    "date": "2026-11-13"
+    "reason": "用户同意，兼容升级",
+    "date": "2026-11-15"
   },
   "node:@tailwindcss/postcss": {
     "version": "4.3.5",
@@ -28,6 +28,18 @@
     "verdict": "upgrade",
     "reason": "修漏洞时随 bun update 升到最新",
     "date": "2026-11-13"
+  },
+  "node:@webext-core/messaging": {
+    "version": "4.0.1",
+    "verdict": "upgrade",
+    "reason": "用户同意；只用 ESM define* API，chrome 全局在 Chrome/Firefox MV3 都有",
+    "date": "2026-11-15"
+  },
+  "node:@webext-core/storage": {
+    "version": "2.0.0",
+    "verdict": "upgrade",
+    "reason": "用户同意；只用 ESM define* API，chrome 全局在 Chrome/Firefox MV3 都有",
+    "date": "2026-11-15"
   },
   "node:@wxt-dev/auto-icons": {
     "version": "1.1.2",
@@ -65,11 +77,17 @@
     "reason": "修漏洞时随 bun update 升到最新",
     "date": "2026-11-13"
   },
-  "node:postcss": {
-    "version": "8.5.32",
+  "node:oxlint-tsgolint": {
+    "version": "7.0.2007",
     "verdict": "upgrade",
-    "reason": "修漏洞",
-    "date": "2026-11-13"
+    "reason": "用户同意；原生编译器，两者同步升",
+    "date": "2026-11-15"
+  },
+  "node:postcss": {
+    "version": "8.5.33",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容升级",
+    "date": "2026-11-15"
   },
   "node:react": {
     "version": "19.3.1",
@@ -89,10 +107,46 @@
     "reason": "修漏洞时随 bun update 升到最新",
     "date": "2026-11-13"
   },
+  "node:typescript": {
+    "version": "7.0.2",
+    "verdict": "upgrade",
+    "reason": "用户同意；原生编译器，两者同步升",
+    "date": "2026-11-15"
+  },
+  "node:vitest": {
+    "version": "5.1.0",
+    "verdict": "upgrade",
+    "reason": "用户同意",
+    "date": "2026-11-15"
+  },
   "node:wxt": {
     "version": "0.21.5",
     "verdict": "upgrade",
     "reason": "修漏洞",
     "date": "2026-11-13"
+  },
+  "rust:aho-corasick": {
+    "version": "1.1.5",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容升级",
+    "date": "2026-11-15"
+  },
+  "rust:js-sys": {
+    "version": "0.3.107",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容升级",
+    "date": "2026-11-15"
+  },
+  "rust:serde": {
+    "version": "1.0.229",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容升级",
+    "date": "2026-11-15"
+  },
+  "rust:wasm-bindgen": {
+    "version": "0.2.130",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容升级",
+    "date": "2026-11-15"
   }
 }

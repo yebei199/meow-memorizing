@@ -114,7 +114,7 @@ bun run build
 之后谷歌浏览器开发者模式可直接安装已解压目录；商店或发布流程使用对应 zip。
 
 构建会自动先生成 WASM (`bun run wasm`)，需要 `wasm32-unknown-unknown`
-目标与匹配版本的 `wasm-bindgen-cli`（当前固定为 `0.2.122`）。
+目标与匹配版本的 `wasm-bindgen-cli`（当前固定为 `0.2.130`）。
 
 ## 常用命令
 

@@ -1,0 +1,56 @@
+name: Prepare toolchain
+description: Bun, Rust, wasm-bindgen CLI, Chromium; builds wasm; checks and tests Rust
+runs:
+  using: composite
+  steps:
+    - name: Set up Bun
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: latest
+
+    - name: Set up Rust
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: wasm32-unknown-unknown
+        components: rustfmt,clippy
+
+    - name: Cache Rust
+      uses: Swatinem/rust-cache@v2
+
+    - name: Install system linker tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y mold
+      shell: bash
+
+    - name: Install dependencies
+      run: bun install --frozen-lockfile
+      shell: bash
+
+    - name: Install wasm-bindgen CLI
+      run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      shell: bash
+
+    - name: Install Chromium
+      run: bunx playwright install --with-deps chromium
+      shell: bash
+
+    - name: Check formatting and lint
+      run: bunx biome ci biome.jsonc package.json playwright.config.ts scripts/update-readme-gif.ts tests/e2e/bundleHarness.ts
+      shell: bash
+
+    - name: Build WASM bindings
+      run: bun run wasm
+      shell: bash
+
+    - name: Type-check
+      run: bun run compile
+      shell: bash
+
+    - name: Lint Rust
+      run: bun run lint:rust
+      shell: bash
+
+    - name: Test Rust
+      run: cargo test -p wasm-matcher
+      shell: bash

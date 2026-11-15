@@ -12,7 +12,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-PINNED="0.2.122"
+PINNED="0.2.130"
 CLI_VER="$(wasm-bindgen --version | awk '{print $2}')"
 if [ "$CLI_VER" != "$PINNED" ]; then
     echo "error: wasm-bindgen CLI $CLI_VER != pinned crate $PINNED" >&2

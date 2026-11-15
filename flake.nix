@@ -1,5 +1,5 @@
 {
-  description = "meow-memorizing 开发 shell —— 固定 wasm-bindgen-cli 版本，使其与 Cargo 锁定的 wasm-bindgen crate (=0.2.122) 完全一致";
+  description = "meow-memorizing 开发 shell —— 固定 wasm-bindgen-cli 版本，使其与 Cargo 锁定的 wasm-bindgen crate (=0.2.130) 完全一致";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -18,11 +18,11 @@
     in
     {
       # rust/bun/node/clang/mold 都由宿主机 profile 提供；宿主机唯一缺（版本对不上）
-      # 的一环是 wasm-bindgen-cli——它必须与 `=0.2.122` 的 wasm-bindgen crate 完全
+      # 的一环是 wasm-bindgen-cli——它必须与 `=0.2.130` 的 wasm-bindgen crate 完全
       # 一致，否则 CLI 直接拒绝生成胶水代码。详见 scripts/build-wasm.sh。
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          nativeBuildInputs = [ pkgs.wasm-bindgen-cli_0_2_122 ];
+          nativeBuildInputs = [ pkgs.wasm-bindgen-cli_0_2_130 ];
         };
       });
     };
